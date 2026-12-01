@@ -400,8 +400,6 @@ transform: scale(0.97);
   <audio id="doom-sound-4" src="https://www.myinstants.com/media/sounds/why-are-you-geh.mp3"></audio>
 <audio id="doom-sound-5" src="https://www.myinstants.com/media/sounds/i-have-a-mighty-need.mp3"></audio>
   <audio id="doom-sound-6" src="https://www.myinstants.com/media/sounds/gwimbly-gun.mp3"></audio>
-<audio id="doom-sound-7" src="https://www.myinstants.com/media/sounds/deg-deg-sussy.mp3
-"></audio>
 <audio id="doom-sound-8" src="https://www.myinstants.com/media/sounds/trollface-smile.mp3"></audio>
 <audio id="doom-sound-9" src="https://www.myinstants.com/media/sounds/if-young-metro-dont-trust-he-gonna-shoot-you.mp3"></audio>
 <audio id="doom-sound-10" src="https://www.myinstants.com/media/sounds/spongebob-boowomp.mp3"></audio>
@@ -466,7 +464,7 @@ activeDoomSound.pause();
   
 function playDoomSound() {
 stopActiveSound();
-const randomRoll = Math.floor(Math.random() * 16) + 1;
+const randomRoll = Math.floor(Math.random() * 15) + 1;
 const selectedSound = document.getElementById('doom-sound-' + randomRoll);
   
   if (selectedSound) {
