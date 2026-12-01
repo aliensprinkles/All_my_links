@@ -17,13 +17,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aliensprinkslinks.com">
 <meta property="og:title" content="⏾ NYX ⏾">
-<meta property="og:description" content="Behold!... All my spooOoOoky links!">
+<meta property="og:description" content="Behold!...All my spooOoOoky links!">
 <meta property="og:image" content="/https://aliensprinkslinks.com/logo.png">
 
 <!-- Twitter Card Previews -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="⏾ NYX ⏾">
-<meta name="twitter:description" content="Behold!... All my spooOoOoky links!">
+<meta name="twitter:description" content="Behold!...All my spooOoOoky links!">
 <meta name="twitter:image" content="https://aliensprinkslinks.com/logo.png">
 
 <!-- Import Gothic Font -->
@@ -299,6 +299,94 @@ margin-top: 20px;
   margin-bottom: 20px;
 }
 
+   /* Container for the underlined text */
+  .slime-underline {
+ position: relative;
+display: inline-block;
+color: #299e19;
+ font-weight: 700;
+text-decoration: none;
+    }
+  
+  /* The gooey filter wrapper */
+ .slime-layer {
+   position: absolute;
+   left: 0;
+   bottom: -6px;
+   width: 100%;
+   height: 45px; /* Space for drips to fall */
+   filter: url(#goo);
+   pointer-events: none;
+ }
+  
+  /* Solid base underline */
+  .slime-base {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: #76ff03;
+    border-radius: 4px;
+  }
+
+    /* Shared styles for all drips and droplets */
+  .drip, .droplet {
+    position: absolute;
+    top: 1px;
+    background: #76ff03;
+    border-radius: 50%;
+  }
+  
+  /* Stretching drips that stay attached */
+  .drip-1 { left: 12%; width: 10px; height: 10px; animation: stretch 3.2s infinite ease-in-out; }
+  .drip-2 { left: 48%; width: 14px; height: 12px; animation: stretch 4.1s infinite ease-in-out 0.8s; }
+  .drip-3 { left: 82%; width: 9px;  height: 10px; animation: stretch 2.9s infinite ease-in-out 1.5s; }
+  
+  /* Droplets that pull down, break off, and fall */
+  .droplet-1 { left: 28%; width: 9px;  height: 9px;  animation: fall 3.5s infinite ease-in 0.3s; }
+  .droplet-2 { left: 66%; width: 11px; height: 11px; animation: fall 4.4s infinite ease-in 2.1s; }
+  
+  /* Animation for attached ooze pulsing down and back */
+  @keyframes stretch {
+    0%, 100% {
+      transform: translateY(0) scaleY(1);
+    }
+
+      50% {
+        transform: translateY(8px) scaleY(1.8);
+      }
+  }
+  
+  /* Animation for droplets breaking away */
+  @keyframes fall {
+    0% {
+      transform: translateY(0) scale(1.1, 0.8);
+      opacity: 1;
+    }
+
+      35% {
+        /* Stretches right before snapping off */
+        transform: translateY(10px) scale(0.85, 1.5);
+        opacity: 1;
+      }
+
+      75% {
+        /* Drops into a round bead */
+        transform: translateY(32px) scale(0.75, 0.75);
+        opacity: 1;
+      }
+
+      100% {
+        /* Shrinks away smoothly at the bottom */
+        transform: translateY(42px) scale(0);
+        opacity: 0;
+      }
+  }
+
+  
+
+  
 .links-container {
 width: 100%;
 max-width: 420px;
@@ -381,9 +469,35 @@ transform: scale(0.97);
 <div class="profile">
 <img class="profile-img no-save" src="logo.png"  style="width: 100px; height: 100px; filter: drop-shadow(0 0 25px var(--toxic-glow));" alt="⋆˖⁺₊☽◯☾₊‧⁺˖⋆">
 <h1>⏾ NYX ⏾</h1>
+<span class="slime-underline">
+<span class="slime-layer" aria-hidden="true">
+<span class="slime-base"></span>
+<span class="drip drip-1"></span>
+<span class="drip drip-2"></span>
+<span class="drip drip-3"></span>
+<span class="droplet droplet-1"></span>
+<span class="droplet droplet-2"></span>
+</span>
+</span>
+
+  <!-- Hidden SVG Filter that merges shapes together like liquid -->
+  <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+    <defs>
+      <filter id="goo">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3.5" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="
+          1 0 0 0 0  
+          0 1 0 0 0  
+          0 0 1 0 0  
+          0 0 0 19 -9" result="goo" />
+<feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+</filter>
+</defs>
+</svg>
+</body>
+</html>
   <p class="bio">Behold!...All my spooOoOoky links!</p>
-  <img src="./underline.svg" alt="" style="width: 100%; display: block; margin-top: -10px;"/>
-</div>
+ </div>
 
 <!-- Scrambled links triggered strictly via real click events to evade crawlers -->
 <div class="links-container">
