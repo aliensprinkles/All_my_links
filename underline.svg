@@ -1,0 +1,29 @@
+<svg viewBox="0 0 600 65" width="100%" height="65" xmlns="http://w3.org">
+<style>
+.drip {
+fill: #299e19;
+transform-origin: top center;
+animation: ooze 4s ease-in-out infinite;
+}
+.drip-1 { animation-delay: 0s; animation-duration: 3.8s; }
+.drip-2 { animation-delay: 1.2s; animation-duration: 4.5s; }
+.drip-3 { animation-delay: 0.5s; animation-duration: 3.2s; }
+.drip-4 { animation-delay: 2.1s; animation-duration: 4.8s; }
+.drip-5 { animation-delay: 1.5s; animation-duration: 4.1s; }
+
+@keyframes ooze {
+0%, 100% { transform: scaleY(0.75); }
+50% { transform: scaleY(1.25); }
+}
+</style>
+
+<!-- Main top slime bar -->
+<rect x="0" y="0" width="600" height="8" rx="4" fill="#299e19"/>
+
+<!-- Animated drips -->
+<path class="drip drip-1" d="M20,6 Q30,6 33,24 A6,6 0 1,1 45,24 Q48,6 58,6 Z" />
+<path class="drip drip-2" d="M135,6 Q148,6 152,38 A8,8 0 1,1 168,38 Q172,6 185,6 Z" />
+<path class="drip drip-3" d="M280,6 Q290,6 293,26 A6,6 0 1,1 305,26 Q308,6 318,6 Z" />
+<path class="drip drip-4" d="M425,6 Q438,6 442,35 A7.5,7.5 0 1,1 457,35 Q461,6 474,6 Z" />
+<path class="drip drip-5" d="M545,6 Q555,6 558,22 A6,6 0 1,1 570,22 Q573,6 583,6 Z" />
+</svg>
