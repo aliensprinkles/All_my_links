@@ -344,7 +344,6 @@ letter-spacing: 2px;
   display: block !important;
     text-shadow: 0 0 12px var(--toxic-glow);
   opacity: 0;
-animation: svgSmokeH1 4.6s ease-in-out forwards;
 }
 
   h3 {
@@ -354,7 +353,7 @@ font-size: 1rem !important;
 color: #7D9978; !important;
 text-align: center !important;
 margin-top: 20px;
-margin-bottom: 30px;
+margin-bottom: 5px;
 max-width: 440px;
 width: 100%;
 text-decoration: none !important;
@@ -370,8 +369,16 @@ margin-top: 20px;
   margin-bottom: 20px;
    opacity: 0;
   white-space: nowrap;
-animation: gentleWhiteGlowFade 3.4s ease-in 3.2s forwards;
 }
+
+h1.animate-in {
+  animation: svgSmokeH1 4.6s ease-in-out forwards;
+}
+
+.bio.animate-in {
+  animation: gentleWhiteGlowFade 3.4s ease-in 3.2s forwards;
+}
+  
   
 .links-container {
 width: 100%;
@@ -457,10 +464,10 @@ transform: scale(0.97);
 <filter id="smoke-h1" x="-25%" y="-25%" width="150%" height="150%">
 <!-- Balanced frequency (0.14 0.32) for wispy, crackling ghostly distortion -->
 <feTurbulence type="fractalNoise" baseFrequency="0.14 0.32" numOctaves="2" seed="3" result="ghostNoise">
-<animate attributeName="seed" from="1" to="28" dur="4.6s" fill="freeze" />
+<animate id="svgSeedAnim" attributeName="seed" begin="indefinite" from="1" to="28" dur="4.6s" fill="freeze"/>
 </feTurbulence>
 <feDisplacementMap in="SourceGraphic" in2="ghostNoise" scale="48" xChannelSelector="R" yChannelSelector="G">
-<animate attributeName="scale" dur="4.6s" values="48; 26; 8; 0" fill="freeze" />
+<animate id="svgScaleAnim" attributeName="scale" begin="indefinite" dur="4.6s" values="48; 26; 8; 0" fill="freeze"/>
 </feDisplacementMap>
 </filter>
 </svg>
@@ -523,10 +530,22 @@ if (selectedOption.value === "yes") {
 // Grant access
   setTimeout(function() {
 document.getElementById('age-gate').style.display = 'none';
-}, 200);
+startGhostlyIntro(); }, 200);
              } else {
 // Throw underaged users/bots immediately out to Google
 window.location.href = "https://google.com";
+}
+  function startGhostlyIntro() {
+    const title = document.querySelector('h1');
+    const bio = document.querySelector('.bio');
+     const seedAnim = document.getElementById('svgSeedAnim');
+       const scaleAnim = document.getElementById('svgScaleAnim');
+
+    if (title) title.classList.add('animate-in');
+    if (bio) bio.classList.add('animate-in');
+
+    if (seedAnim) seedAnim.beginElement();
+     if (scaleAnim) scaleAnim.beginElement();
 }
 }
 
