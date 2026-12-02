@@ -263,7 +263,7 @@ clip-path: polygon(
 @keyframes svgSmokeH1 {
 0% {
 opacity: 0;
-color: #ffffff;
+color: rgba(255, 255, 255, 0.05);
 filter: url(#smoke-h1) brightness(2.4);
 transform: translate3d(0, 14px, 0) scale(1.06);
 text-shadow:
@@ -273,8 +273,8 @@ text-shadow:
 14px 0 24px rgba(220, 245, 255, 0.85);
 }
 25% {
-opacity: 0.92;
-color: #ffffff;
+opacity: 0.77;
+color: rgba(255, 255, 255, 0.25);
 filter: url(#smoke-h1) brightness(2);
 transform: translate3d(0, 7px, 0)  scale(1.03);
 text-shadow:
@@ -282,15 +282,15 @@ text-shadow:
 0 0 55px rgba(220, 255, 225, 0.85);
 }
 60% {
-opacity: 0.96;
-color: #9eff8a;
+opacity: 0.88;
+color: rgba(158, 255, 138, 0.75);
 filter: url(#smoke-h1) brightness(1.35);
 transform: translate3d(0, 2px, 0)  scale(1.01);
 text-shadow: 0 0 22px rgba(57, 255, 20, 0.85);
 }
 88% {
-opacity: 0.98;
-color: #39ff14;
+opacity: 0.95;
+color: rgba(57, 255, 20, 0.90);
 filter: brightness(1.1);
 transform: translate3d(0, 0, 0) scale(1);
 text-shadow: 0 0 14px rgba(57, 255, 20, 0.7);
@@ -349,6 +349,9 @@ letter-spacing: 2px;
   color: var(--slime-green) !important;
   display: block !important;
   opacity: 0;
+  padding: 40px 60px;
+  margin: -40px -60px;
+  overflow: visible;
 }
 
   h3 {
@@ -374,6 +377,9 @@ margin-top: 20px;
   margin-bottom: 20px;
    opacity: 0;
   white-space: nowrap;
+  padding: 40px 60px;
+  margin: -40px -60px;
+  overflow: visible;
 }
 
 h1.animate-in {
