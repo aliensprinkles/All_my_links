@@ -308,30 +308,35 @@ text-shadow: 0 0 10px rgba(43, 240 8, 0.55);
 @keyframes gentleWhiteGlowFade {
 0% {
 opacity: 0;
-color: #ffffff;
+color: rgba(255, 255, 255, 0.05);
+filter: blur(8px);
 text-shadow:
-0 0 20px rgba(255, 255, 255, 1),
-0 0 35px rgba(255, 255, 255, 0.85);
+0 0 18px rgba(255, 255, 255, 0.95),
+0 0 40px rgba(255, 255, 255, 0.85),
+0 0 56px rgba(220, 255, 255, 0.7);
 }
-  30% {
-opacity: 0.35;
-color: #e8ffe6;
-filter: brightness(1.4);
+  35% {
+opacity: 0.75;
+color: rgba(255, 255, 255, 0.25);
+filter: blur(4px);
 text-shadow:
-0 0 15px rgba(255, 255, 255, 0.9),
-0 0 30px rgba(140, 255, 120, 0.6);
+0 0 18px rgba(255, 255, 255, 1),
+0 0 40px rgba(255, 255, 255, 0.9),
+0 0 56px rgba(200, 255, 255, 0.7);
 }
-65% {
-opacity: 0.66;
-color: #e8ffe6;
+70% {
+opacity: 0.95;
+color: rgba(140, 255, 120, 0.75);
+  filter: blur(1.5px);
 text-shadow:
-0 0 10px rgba(255, 255, 255, 0.9),
-0 0 18px rgba(140, 255, 120, 0.6);
+0 0 14px rgba(255, 255, 255, 0.9),
+0 0 28px rgba(140, 255, 120, 0.6);
 }
 100% {
 opacity: 1;
+  filter: blur(0px);
 color: #39ff14;
-text-shadow: 0 0 6px rgba(57, 255, 20, 0.45);
+text-shadow: 0 0 6px rgba(57, 255, 20, 0.25);
 }
 }
  
@@ -376,7 +381,7 @@ h1.animate-in {
 }
 
 .bio.animate-in {
-  animation: gentleWhiteGlowFade 2.2s ease-out 2.9s forwards;
+  animation: gentleWhiteGlowFade 2.4s ease-in-out 2.9s forwards;
 }
   
   
