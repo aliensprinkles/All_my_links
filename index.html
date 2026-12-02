@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>⏾ NYX ⏾</title>
 
@@ -33,13 +33,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cardo:ital,wght@0,400;0,700;1,400&family=Creepster&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=VT323&display=swap" rel="stylesheet">
 <style>
 
+  * {
+box-sizing: border-box;
+}
+
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+max-width: 100%;
+min-height: 100dvh;
+overflow-x: hidden;
+overscroll-behavior-x: none;
+/* Set this to the EXACT 3rd (outermost) color of your radial gradient */
+background-color: rgba(57, 255, 20, 0.45);
+}
+
+/* Full-bleed fixed radial gradient covering behind notch, bottom bar, and entire screen */
+body::before {
+content: "";
+position: fixed;
+inset: 0; /* Stretches top: 0, right: 0, bottom: 0, left: 0 */
+z-index: -1; /* Sits behind all your text and buttons */
+pointer-events: none;
+/* Replace these 3 colors with your own radial-gradient */
+background: radial-gradient(circle, #050F03 0%, #061404 55%, rgba(57, 255, 20, 0.45) 100%);
+}
+
+
 :root {
 --bg-color: #050F03;
 --card-bg: #050F03;
 --text-color: #ffffff;
 --slime-green: #39ff14;
 --toxic-glow: #2bf008; 
-  --border-chemical: #1e5c12
+--border-chemical: #1e5c12
 }
 
 body {
@@ -53,9 +81,12 @@ padding: 40px 20px;
 margin: 0;
 min-height: 100vh;
   box-sizing: border-box;
-  background-color: #071503;
-  background-image: radial-gradient(circle, #050F03 20%, #061404 80%, rgba(57, 255, 20, 0.40) 130%);
   background-attachment: fixed;
+position: relative;
+padding-top: env(safe-area-inset-top) !important;
+padding-bottom: env(safe-area-inset-bottom) !important;
+padding-left: env(safe-area-inset-left) !important;
+padding-right: env(safe-area-inset-right) !important;
 }
   
   .doom-warning {
@@ -75,7 +106,7 @@ left: 0;
 width: 100%;
 height: 100%;
 background-color: #020601;
-background-image: radial-gradient(circle, #050F03 20%, #061404 80%, rgba(57, 255, 20, 0.40) 130%);
+background-image: radial-gradient(circle, #050F03 0%, #061404 55%, rgba(57, 255, 20, 0.45) 100%);
 display: flex;
 flex-direction: column;
 justify-content: center;
@@ -343,6 +374,7 @@ letter-spacing: 2px;
   color: var(--slime-green) !important;
   display: block !important;
   opacity: 0;
+  max-width: 100% !important;
   text-shadow: 0 0 8px rgba(43, 240, 8, 0.45);
   padding: 40px 60px;
   margin: -40px -60px;
@@ -371,11 +403,12 @@ font-size: 1.3rem;
 color: #a4c99e;
 margin-top: 20px;
   margin-bottom: 20px;
-   opacity: 0;
+  opacity: 0;
   white-space: nowrap;
   padding: 40px 60px;
   margin: -40px -60px;
   margin-bottom: 22px !important;
+  max-width: 100% !important;
   overflow: visible;
 }
 
@@ -386,7 +419,6 @@ h1.animate-in {
 .bio.animate-in {
   animation: gentleWhiteGlowFade 2.4s ease-in-out 2.9s forwards;
 }
-  
   
 .links-container {
 width: 100%;
