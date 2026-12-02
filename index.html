@@ -58,6 +58,29 @@ min-height: 100vh;
   background-attachment: fixed;
 }
   
+  /* Define the ghostly, foggy materialization */
+@keyframes ghostlyFadeIn {
+0% {
+opacity: 0;
+filter: blur(18px);
+transform: translateY(15px) scale(0.95);
+text-shadow: 0 0 30px rgba(57, 255, 20, 0.9);
+letter-spacing: 6px;
+}
+60% {
+opacity: 0.8;
+filter: blur(4px);
+text-shadow: 0 0 18px rgba(57, 255, 20, 0.7);
+}
+100% {
+opacity: 1;
+filter: blur(0px);
+transform: translateY(0) scale(1);
+text-shadow: 0 0 8px rgba(57, 255, 20, 0.5);
+letter-spacing: normal;
+}
+}
+  
   .doom-warning {
     font-family: 'Creepster', system--ui;
     font-size: 1.6rem;
@@ -268,6 +291,8 @@ letter-spacing: 2px;
   color: var(--slime-green) !important;
   display: block !important;
     text-shadow: 0 0 12px var(--toxic-glow);
+  opacity: 0;
+  animation: ghostlyFadeIn 2.5s ease-out forwards;
 }
 
   h3 {
@@ -291,6 +316,8 @@ font-size: 1.3rem;
 color: #a4c99e;
 margin-top: 20px;
   margin-bottom: 20px;
+   opacity: 0;
+  animation: ghostlyFadeIn 2.5s ease-out 2s forwards;
 }
   
 .links-container {
