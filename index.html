@@ -58,94 +58,87 @@ min-height: 100vh;
   background-attachment: fixed;
 }
   
-  /* Define the ghostly, foggy materialization */
-@keyframes ghostlyBurstH1 {
+/* Define the ghostly, foggy materialization */
+@keyframes mainGhostReveal {
 0% {
 opacity: 0;
 color: #ffffff;
-filter: blur(16px) brightness(2.6);
-transform: translate3d(0, 22px, 0) scale(1.24, 1.14) skewX(6deg);
-text-shadow:
-0 0 45px rgba(255, 255, 255, 1),
-0 0 85px rgba(255, 255, 255, 0.95),
--24px -6px 35px rgba(235, 248, 255, 0.85),
-24px 6px 35px rgba(235, 248, 255, 0.85);
+filter: blur(14px) brightness(2.6);
+transform: translate3d(0, 18px, 0) scale(1.18, 1.1);
+text-shadow: 0 0 50px rgba(255, 255, 255, 1), 0 0 90px rgba(255, 255, 255, 0.9);
 }
-22% {
-/* Big ghostly white burst */
+25% {
 opacity: 0.95;
 color: #ffffff;
-filter: blur(8px) brightness(2.2);
-transform: translate3d(-4px, 10px, 0) scale(1.14, 1.07) skewX(-4deg);
-text-shadow:
-0 0 40px rgba(255, 255, 255, 1),
-0 0 75px rgba(240, 255, 245, 0.9),
--16px 4px 30px rgba(220, 255, 225, 0.8),
-16px -4px 30px rgba(220, 255, 225, 0.8);
+filter: blur(6px) brightness(2.2);
+transform: translate3d(0, 8px, 0) scale(1.08, 1.04);
+text-shadow: 0 0 40px rgba(255, 255, 255, 1), 0 0 75px rgba(220, 255, 225, 0.9);
 }
-52% {
-/* White smoke condenses and shifts to eerie pale green */
-opacity: 0.92;
-color: #a8ff96;
-filter: blur(3px) brightness(1.4);
-transform: translate3d(3px, 4px, 0) scale(1.04, 1.02) skewX(2deg);
-text-shadow:
-0 0 28px rgba(140, 255, 120, 0.9),
-0 0 50px rgba(57, 255, 20, 0.65),
--8px 0 18px rgba(200, 255, 190, 0.55);
-}
-82% {
-opacity: 0.98;
-color: #39ff14;
-filter: blur(0.8px) brightness(1.15);
-transform: translate3d(-1px, 1px, 0) scale(1) skewX(-0.5deg);
-text-shadow: 0 0 16px rgba(57, 255, 20, 0.75);
+55% {
+opacity: 0.95;
+color: #9eff8a;
+filter: blur(2px) brightness(1.4);
+transform: translate3d(0, 2px, 0) scale(1.02);
+text-shadow: 0 0 28px rgba(57, 255, 20, 0.85);
 }
 100% {
 opacity: 1;
 color: #39ff14;
 filter: blur(0px) brightness(1);
-transform: translate3d(0, 0, 0) scale(1) skewX(0deg);
+transform: translate3d(0, 0, 0) scale(1);
 text-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
 }
 }
 
-@keyframes ghostlyBurstP {
+/* Ghost Layer 1: Drifts left, stretches, and warps like rising smoke */
+@keyframes vaporWarpLeft {
 0% {
 opacity: 0;
 color: #ffffff;
-filter: blur(11px) brightness(2.1);
-transform: translate3d(0, 14px, 0) scale(1.14, 1.05) skewX(4deg);
-text-shadow:
-0 0 32px rgba(255, 255, 255, 1),
--14px 2px 22px rgba(230, 245, 255, 0.85),
-14px -2px 22px rgba(230, 245, 255, 0.85);
+filter: blur(18px);
+transform: translate3d(-25px, 28px, 0) scale(1.3, 0.85) skewX(18deg);
 }
 28% {
 opacity: 0.75;
-color: #f0fff0;
-filter: blur(5px) brightness(1.6);
-transform: translate3d(-3px, 7px, 0) scale(1.07, 1.02) skewX(-3deg);
-text-shadow:
-0 0 25px rgba(255, 255, 255, 0.9),
--8px -2px 18px rgba(180, 255, 175, 0.75),
-8px 2px 18px rgba(255, 255, 255, 0.7);
+color: #e6fff0;
+filter: blur(10px);
+transform: translate3d(-16px, -6px, 0) scale(1.18, 1.25) skewX(-14deg);
 }
-62% {
-opacity: 0.9;
-color: #8aff75;
-filter: blur(2px) brightness(1.3);
-transform: translate3d(2px, 2px, 0) scale(1.02, 1.01) skewX(1.5deg);
-text-shadow:
-0 0 20px rgba(57, 255, 20, 0.85),
--4px 0 12px rgba(200, 255, 190, 0.55);
+60% {
+opacity: 0.45;
+color: #7aff66;
+filter: blur(5px);
+transform: translate3d(6px, 4px, 0) scale(1.05, 0.95) skewX(6deg);
 }
 100% {
-opacity: 1;
-color: #39ff14;
-filter: blur(0px) brightness(1);
+opacity: 0;
 transform: translate3d(0, 0, 0) scale(1) skewX(0deg);
-text-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
+}
+}
+
+/* Ghost Layer 2: Drifts right, ripples oppositely, then dissolves into the letters */
+@keyframes vaporWarpRight {
+0% {
+opacity: 0;
+color: #ffffff;
+filter: blur(18px);
+transform: translate3d(25px, 10px, 0) scale(0.9, 1.35) skewX(-18deg);
+}
+32% {
+opacity: 0.7;
+color: #d4ffe0;
+filter: blur(9px);
+transform: translate3d(18px, 12px, 0) scale(1.22, 0.85) skewX(15deg);
+}
+65% {
+opacity: 0.4;
+color: #39ff14;
+filter: blur(4px);
+transform: translate3d(-5px, -3px, 0) scale(0.98, 1.06) skewX(-5deg);
+}
+100% {
+opacity: 0;
+transform: translate3d(0, 0, 0) scale(1) skewX(0deg);
 }
 }
   
@@ -349,7 +342,14 @@ clip-path: polygon(
 4% 68%, 0% 48%, 2% 22%
 ) !important;
 }
-  
+
+ h1, bio {
+position: relative;
+display: inline-block;
+opacity: 0;
+will-change: transform, opacity, filter;
+}
+ 
 h1 {
   font-family: 'Creepster', system-ui;
 font-size: 3.2rem;
@@ -361,7 +361,7 @@ letter-spacing: 2px;
     text-shadow: 0 0 12px var(--toxic-glow);
   opacity: 0;
   will-change: transform, opacity, filter;
-animation: ghostlyBurstH1 5.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+animation: mainGhostReveal 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
   h3 {
@@ -388,8 +388,36 @@ margin-top: 20px;
    opacity: 0;
   white-space: nowrap;
   will-change: transform, opacity, filter;
-animation: ghostlyBurstP 4.8s cubic-bezier(0.16, 1, 0.3, 1) 3.6s forwards;
+animation: mainGhostReveal 4.5s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
 }
+ /* Create the two swirling spectral vapor layers */
+h1::before, h1::after,
+bio::before, bio::after {
+content: attr(data-text);
+position: absolute;
+left: 0;
+top: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+will-change: transform, opacity, filter;
+}
+
+/* H1 Ghost Layers */
+h1::before {
+animation: vaporWarpLeft 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+h1::after {
+animation: vaporWarpRight 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Paragraph Ghost Layers (delayed 3.4s to match <p>) */
+bio::before {
+animation: vaporWarpLeft 4.5s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
+}
+bio::after {
+animation: vaporWarpRight 4.5s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
+} 
   
 .links-container {
 width: 100%;
