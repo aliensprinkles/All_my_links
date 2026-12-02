@@ -58,90 +58,6 @@ min-height: 100vh;
   background-attachment: fixed;
 }
   
-/* Define the ghostly, foggy materialization */
-@keyframes mainGhostReveal {
-0% {
-opacity: 0;
-color: #ffffff;
-filter: blur(14px) brightness(2.6);
-transform: translate3d(0, 18px, 0) scale(1.18, 1.1);
-text-shadow: 0 0 50px rgba(255, 255, 255, 1), 0 0 90px rgba(255, 255, 255, 0.9);
-}
-25% {
-opacity: 0.95;
-color: #ffffff;
-filter: blur(6px) brightness(2.2);
-transform: translate3d(0, 8px, 0) scale(1.08, 1.04);
-text-shadow: 0 0 40px rgba(255, 255, 255, 1), 0 0 75px rgba(220, 255, 225, 0.9);
-}
-55% {
-opacity: 0.95;
-color: #9eff8a;
-filter: blur(2px) brightness(1.4);
-transform: translate3d(0, 2px, 0) scale(1.02);
-text-shadow: 0 0 28px rgba(57, 255, 20, 0.85);
-}
-100% {
-opacity: 1;
-color: #39ff14;
-filter: blur(0px) brightness(1);
-transform: translate3d(0, 0, 0) scale(1);
-text-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
-}
-}
-
-/* Ghost Layer 1: Drifts left, stretches, and warps like rising smoke */
-@keyframes vaporWarpLeft {
-0% {
-opacity: 0;
-color: #ffffff;
-filter: blur(18px);
-transform: translate3d(-25px, 28px, 0) scale(1.3, 0.85) skewX(18deg);
-}
-28% {
-opacity: 0.75;
-color: #e6fff0;
-filter: blur(10px);
-transform: translate3d(-16px, -6px, 0) scale(1.18, 1.25) skewX(-14deg);
-}
-60% {
-opacity: 0.45;
-color: #7aff66;
-filter: blur(5px);
-transform: translate3d(6px, 4px, 0) scale(1.05, 0.95) skewX(6deg);
-}
-100% {
-opacity: 0;
-transform: translate3d(0, 0, 0) scale(1) skewX(0deg);
-}
-}
-
-/* Ghost Layer 2: Drifts right, ripples oppositely, then dissolves into the letters */
-@keyframes vaporWarpRight {
-0% {
-opacity: 0;
-color: #ffffff;
-filter: blur(18px);
-transform: translate3d(25px, 10px, 0) scale(0.9, 1.35) skewX(-18deg);
-}
-32% {
-opacity: 0.7;
-color: #d4ffe0;
-filter: blur(9px);
-transform: translate3d(18px, 12px, 0) scale(1.22, 0.85) skewX(15deg);
-}
-65% {
-opacity: 0.4;
-color: #39ff14;
-filter: blur(4px);
-transform: translate3d(-5px, -3px, 0) scale(0.98, 1.06) skewX(-5deg);
-}
-100% {
-opacity: 0;
-transform: translate3d(0, 0, 0) scale(1) skewX(0deg);
-}
-}
-  
   .doom-warning {
     font-family: 'Creepster', system--ui;
     font-size: 1.6rem;
@@ -343,11 +259,79 @@ clip-path: polygon(
 ) !important;
 }
 
- h1, bio {
-position: relative;
-display: inline-block;
+/* 1. H1: Crackling static smoke + white burst -> #39ff14 */
+@keyframes svgSmokeH1 {
+0% {
 opacity: 0;
-will-change: transform, opacity, filter;
+color: #ffffff;
+filter: url(#smoke-h1) blur(10px) brightness(2.4);
+transform: translateY(16px) scale(1.08);
+text-shadow:
+0 0 40px rgba(255, 255, 255, 1),
+0 0 80px rgba(255, 255, 255, 0.9),
+-18px 0 30px rgba(220, 245, 255, 0.85),
+18px 0 30px rgba(220, 245, 255, 0.85);
+}
+25% {
+opacity: 0.9;
+color: #ffffff;
+filter: url(#smoke-h1) blur(5px) brightness(2);
+transform: translateY(8px) scale(1.04);
+text-shadow:
+0 0 35px rgba(255, 255, 255, 1),
+0 0 65px rgba(220, 255, 225, 0.85);
+}
+60% {
+opacity: 0.95;
+color: #9eff8a;
+filter: url(#smoke-h1) blur(2px) brightness(1.35);
+transform: translateY(2px) scale(1.01);
+text-shadow:
+0 0 24px rgba(57, 255, 20, 0.85);
+}
+88% {
+opacity: 0.98;
+color: #39ff14;
+filter: blur(0.5px) brightness(1.1);
+transform: translateY(0) scale(1);
+text-shadow: 0 0 14px rgba(57, 255, 20, 0.7);
+}
+100% {
+opacity: 1;
+color: #39ff14;
+filter: blur(0px) brightness(1);
+transform: translateY(0) scale(1);
+text-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
+}
+}
+
+/* 2. Paragraph (.bio): Simple, gentle white-glow fade-in (no SVG) */
+@keyframes gentleWhiteGlowFade {
+0% {
+opacity: 0;
+color: #ffffff;
+filter: blur(10px) brightness(2.2);
+transform: translateY(10px);
+text-shadow:
+0 0 30px rgba(255, 255, 255, 1),
+0 0 55px rgba(255, 255, 255, 0.85);
+}
+45% {
+opacity: 0.85;
+color: #e8ffe6;
+filter: blur(3px) brightness(1.4);
+transform: translateY(3px);
+text-shadow:
+0 0 22px rgba(255, 255, 255, 0.9),
+0 0 35px rgba(140, 255, 120, 0.6);
+}
+100% {
+opacity: 1;
+color: #39ff14;
+filter: blur(0px) brightness(1);
+transform: translateY(0);
+text-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
+}
 }
  
 h1 {
@@ -360,8 +344,7 @@ letter-spacing: 2px;
   display: block !important;
     text-shadow: 0 0 12px var(--toxic-glow);
   opacity: 0;
-  will-change: transform, opacity, filter;
-animation: mainGhostReveal 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+animation: svgSmokeH1 4.6s ease-in-out forwards;
 }
 
   h3 {
@@ -387,37 +370,8 @@ margin-top: 20px;
   margin-bottom: 20px;
    opacity: 0;
   white-space: nowrap;
-  will-change: transform, opacity, filter;
-animation: mainGhostReveal 4.5s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
+animation: gentleWhiteGlowFade 3.4s ease-in 3.2s forwards;
 }
- /* Create the two swirling spectral vapor layers */
-h1::before, h1::after,
-bio::before, bio::after {
-content: attr(data-text);
-position: absolute;
-left: 0;
-top: 0;
-width: 100%;
-height: 100%;
-pointer-events: none;
-will-change: transform, opacity, filter;
-}
-
-/* H1 Ghost Layers */
-h1::before {
-animation: vaporWarpLeft 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-h1::after {
-animation: vaporWarpRight 5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Paragraph Ghost Layers (delayed 3.4s to match <p>) */
-bio::before {
-animation: vaporWarpLeft 4.5s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
-}
-bio::after {
-animation: vaporWarpRight 4.5s cubic-bezier(0.16, 1, 0.3, 1) 3.4s forwards;
-} 
   
 .links-container {
 width: 100%;
@@ -497,12 +451,25 @@ transform: scale(0.97);
 <button class="gate-btn" onclick="verifyAge()">Enter</button>
 </div>
 </div>
-  
+
+  <!-- Single compact SVG filter for H1 only -->
+<svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+<filter id="smoke-h1" x="-25%" y="-25%" width="150%" height="150%">
+<!-- Balanced frequency (0.14 0.32) for wispy, crackling ghostly distortion -->
+<feTurbulence type="fractalNoise" baseFrequency="0.14 0.32" numOctaves="2" seed="3" result="ghostNoise">
+<animate attributeName="seed" from="1" to="28" dur="4.6s" fill="freeze" />
+</feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="ghostNoise" scale="48" xChannelSelector="R" yChannelSelector="G">
+<animate attributeName="scale" dur="4.6s" values="48; 26; 8; 0" fill="freeze" />
+</feDisplacementMap>
+</filter>
+</svg>
+
 <!-- Main Content -->
 <div class="profile">
 <img class="profile-img no-save" src="logo.png" style="width: 120px; height: 120px; filter: drop-shadow(0 0 30px var(--slime-green));" alt="⋆˖⁺₊☽◯☾₊‧⁺˖⋆">
-<h1 data-text="⏾ NYX ⏾">⏾ NYX ⏾</h1>
-<p class="bio" data-text="Behold!...All my spooOoOoky links!">Behold!...All my spooOoOoky links!</p>
+<h1>⏾ NYX ⏾</h1>
+<p class="bio">Behold!...All my spooOoOoky links!</p>
   
 <!-- Scrambled links triggered strictly via real click events to evade crawlers -->
 <div class="links-container">
