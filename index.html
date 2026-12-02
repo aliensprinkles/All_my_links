@@ -264,44 +264,43 @@ clip-path: polygon(
 0% {
 opacity: 0;
 color: #ffffff;
-filter: url(#smoke-h1) blur(10px) brightness(2.4);
-transform: translateY(16px) scale(1.08);
-text-shadow:
-0 0 40px rgba(255, 255, 255, 1),
-0 0 80px rgba(255, 255, 255, 0.9),
--18px 0 30px rgba(220, 245, 255, 0.85),
-18px 0 30px rgba(220, 245, 255, 0.85);
-}
-25% {
-opacity: 0.9;
-color: #ffffff;
-filter: url(#smoke-h1) blur(5px) brightness(2);
-transform: translateY(8px) scale(1.04);
+filter: url(#smoke-h1) brightness(2.4);
+transform: translate3d(0, 14px, 0) scale(1.06);
 text-shadow:
 0 0 35px rgba(255, 255, 255, 1),
-0 0 65px rgba(220, 255, 225, 0.85);
+0 0 70px rgba(255, 255, 255, 0.9),
+-14px 0 24px rgba(220, 245, 255, 0.85),
+14px 0 24px rgba(220, 245, 255, 0.85);
+}
+25% {
+opacity: 0.92;
+color: #ffffff;
+filter: url(#smoke-h1) brightness(2);
+transform: translate3d(0, 7px, 0)  scale(1.03);
+text-shadow:
+0 0 30px rgba(255, 255, 255, 1),
+0 0 55px rgba(220, 255, 225, 0.85);
 }
 60% {
-opacity: 0.95;
+opacity: 0.96;
 color: #9eff8a;
-filter: url(#smoke-h1) blur(2px) brightness(1.35);
-transform: translateY(2px) scale(1.01);
-text-shadow:
-0 0 24px rgba(57, 255, 20, 0.85);
+filter: url(#smoke-h1) brightness(1.35);
+transform: translate3d(0, 2px, 0)  scale(1.01);
+text-shadow: 0 0 22px rgba(57, 255, 20, 0.85);
 }
 88% {
 opacity: 0.98;
 color: #39ff14;
-filter: blur(0.5px) brightness(1.1);
-transform: translateY(0) scale(1);
+filter: brightness(1.1);
+transform: translate3d(0, 0, 0) scale(1);
 text-shadow: 0 0 14px rgba(57, 255, 20, 0.7);
 }
 100% {
 opacity: 1;
 color: #39ff14;
-filter: blur(0px) brightness(1);
-transform: translateY(0) scale(1);
-text-shadow: 0 0 8px rgba(57, 255, 20, 0.45);
+filter: none;
+transform: translate3d(0, 0, 0)  scale(1);
+text-shadow: 0 0 12px rgba(57, 255, 20, 0.66);
 }
 }
 
@@ -461,13 +460,13 @@ transform: scale(0.97);
 
   <!-- Single compact SVG filter for H1 only -->
 <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
-<filter id="smoke-h1" x="-25%" y="-25%" width="150%" height="150%">
+<filter id="smoke-h1" x="-12%" y="-15%" width="124%" height="130%">
 <!-- Balanced frequency (0.14 0.32) for wispy, crackling ghostly distortion -->
-<feTurbulence type="fractalNoise" baseFrequency="0.14 0.32" numOctaves="2" seed="3" result="ghostNoise">
-<animate id="svgSeedAnim" attributeName="seed" begin="indefinite" from="1" to="28" dur="4.6s" fill="freeze"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.14 0.32" numOctaves="1" seed="3" result="ghostNoise">
+<animate id="svgSeedAnim" attributeName="seed" begin="indefinite" from="1" to="10" dur="4.2s" fill="freeze"/>
 </feTurbulence>
 <feDisplacementMap in="SourceGraphic" in2="ghostNoise" scale="48" xChannelSelector="R" yChannelSelector="G">
-<animate id="svgScaleAnim" attributeName="scale" begin="indefinite" dur="4.6s" values="48; 26; 8; 0" fill="freeze"/>
+<animate id="svgScaleAnim" attributeName="scale" begin="indefinite" dur="4.2s" values="38; 20; 6; 0" fill="freeze"/>
 </feDisplacementMap>
 </filter>
 </svg>
