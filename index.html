@@ -65,17 +65,11 @@ display: flex;
 flex-direction: column;
 align-items: center;
 margin: 0;
-min-height: 100vh;
+min-height: 100dvh;
  overflow-x: hidden;
  background: transparent !important;
   box-sizing: border-box;
-position: relative;
  width: 100% !important;
-padding-top: env(safe-area-inset-top) !important;
-padding-bottom: env(safe-area-inset-bottom) !important;
-padding-left: env(safe-area-inset-left) !important;
-padding-right: env(safe-area-inset-right) !important;
- text-align: center !important;
  justify-contnent: center;
 }
   
@@ -359,8 +353,6 @@ text-shadow: 0 0 6px rgba(57, 255, 20, 0.25);
 h1 {
   font-family: 'Creepster', system-ui;
 font-size: 3.2rem;
-margin: 15px 0 5px 0;
-  margin-top: 20px;
 letter-spacing: 2px;
   color: var(--slime-green) !important;
   display: block !important;
@@ -369,7 +361,7 @@ letter-spacing: 2px;
   text-shadow: 0 0 8px rgba(43, 240, 8, 0.45);
   padding: 40px 60px;
   margin: -40px -60px;
-  margin-top: 10px;
+  margin-top: 8px !important;
   overflow: visible;
 }
 
@@ -391,13 +383,11 @@ opacity: 1 !important;
   font-weight: 400;
 font-size: 1.3rem;
 color: #a4c99e;
-margin-top: 20px;
-  margin-bottom: 20px;
   opacity: 0;
-  white-space: nowrap;
+  white-space: normal;
   padding: 40px 60px;
   margin: -40px -60px;
-  margin-bottom: 22px !important;
+  margin-bottom: 20px !important;
   max-width: 100% !important;
   overflow: visible;
 }
