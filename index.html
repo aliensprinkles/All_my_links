@@ -32,18 +32,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cardo:ital,wght@0,400;0,700;1,400&family=Creepster&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=VT323&display=swap" rel="stylesheet">
 <style>
- 
-html {
-margin: 0;
-padding: 0;
-width: 100%;
-max-width: 100%;
-/* Set this to the EXACT 3rd (outermost) color of your radial gradient */
-background-color: #28B30E;
-background-image: radial-gradient(circle, #050F03 0%, #061404 55%, rgba(57, 255, 20, 0.40) 140%);
-background-attachment: fixed !important;
-background-size: cover !important;
-}
 
 :root {
 --bg-color: #050F03;
@@ -62,10 +50,11 @@ display: flex;
 flex-direction: column;
 align-items: center;
 margin: 0;
- background: transparent !important;
- width: 100% !important;
+ max-width: 100% !important;
  justify-contnent: center;
  text-align: center !important;
+ background-color: #28B30E;
+background-image: radial-gradient(circle, #050F03 0%, #061404 55%, rgba(57, 255, 20, 0.40) 150%);
 }
   
   .doom-warning {
@@ -203,7 +192,7 @@ border: 8px solid var(--toxic-glow);
 /* Main Content Styling */
 .profile {
 text-align: center;
-margin-bottom: 40px;
+margin-bottom: 30px;
 }
 
 .profile-img {
@@ -213,7 +202,8 @@ height: auto;
 object-fit: contain;
   border-radius: 0px;
 filter: drop-shadow(0px 0px 30px var(--slime-green));
- margin-top: 15px !important;
+ margin-top: 20px !important;
+ margin-bottom: 20px !important;
 }
 
 .footer-container {
@@ -356,7 +346,7 @@ letter-spacing: 2px;
   text-shadow: 0 0 8px rgba(43, 240, 8, 0.45);
   padding: 40px 60px;
   margin: -40px -60px;
-  margin-top: 8px !important;
+  margin-top: 3px !important;
   overflow: visible;
  text-align: center !important;
  justify-content: center !important;
