@@ -39,7 +39,7 @@
 --text-color: #ffffff;
 --slime-green: #39ff14;
 --toxic-glow: #2bf008; 
---border-chemical: #1e5c12
+  --border-chemical: #1e5c12
 }
 
 body {
@@ -49,12 +49,13 @@ color: var(--text-color);
 display: flex;
 flex-direction: column;
 align-items: center;
+padding: 40px 20px;
 margin: 0;
- max-width: 100% !important;
- justify-contnent: center;
- text-align: center !important;
- background-color: #28B30E;
-background-image: radial-gradient(circle, #050F03 0%, #061404 55%, rgba(57, 255, 20, 0.40) 150%);
+min-height: 100vh;
+  box-sizing: border-box;
+  background-color: #071503;
+  background-image: radial-gradient(circle, #050F03 20%, #061404 80%, rgba(57, 255, 20, 0.40) 130%);
+  background-attachment: fixed;
 }
   
   .doom-warning {
@@ -74,7 +75,7 @@ left: 0;
 width: 100%;
 height: 100%;
 background-color: #020601;
-background-image: radial-gradient(circle, #050F03 0%, #061404 55%, rgba(57, 255, 20, 0.40) 140%);
+background-image: radial-gradient(circle, #050F03 20%, #061404 80%, rgba(57, 255, 20, 0.40) 130%);
 display: flex;
 flex-direction: column;
 justify-content: center;
@@ -192,7 +193,7 @@ border: 8px solid var(--toxic-glow);
 /* Main Content Styling */
 .profile {
 text-align: center;
-margin-bottom: 30px;
+margin-bottom: 40px;
 }
 
 .profile-img {
@@ -202,8 +203,6 @@ height: auto;
 object-fit: contain;
   border-radius: 0px;
 filter: drop-shadow(0px 0px 30px var(--slime-green));
- margin-top: 20px !important;
- margin-bottom: 20px !important;
 }
 
 .footer-container {
@@ -337,19 +336,18 @@ text-shadow: 0 0 6px rgba(57, 255, 20, 0.25);
  
 h1 {
   font-family: 'Creepster', system-ui;
-font-size: 3.3rem;
+font-size: 3.2rem;
+margin: 15px 0 5px 0;
+  margin-top: 20px;
 letter-spacing: 2px;
   color: var(--slime-green) !important;
   display: block !important;
   opacity: 0;
-  max-width: 100% !important;
   text-shadow: 0 0 8px rgba(43, 240, 8, 0.45);
   padding: 40px 60px;
   margin: -40px -60px;
-  margin-top: 3px !important;
+  margin-top: 10px;
   overflow: visible;
- text-align: center !important;
- justify-content: center !important;
 }
 
   h3 {
@@ -360,7 +358,8 @@ color: #A4C99E !important;
 text-align: center !important;
 margin-top: 20px;
 margin-bottom: 5px;
- max-width: 100%;
+max-width: 440px;
+width: 100%;
 text-decoration: none !important;
 opacity: 1 !important;
   }
@@ -370,15 +369,14 @@ opacity: 1 !important;
   font-weight: 400;
 font-size: 1.3rem;
 color: #a4c99e;
-  opacity: 0;
-  white-space: normal;
+margin-top: 20px;
+  margin-bottom: 20px;
+   opacity: 0;
+  white-space: nowrap;
   padding: 40px 60px;
   margin: -40px -60px;
-  margin-bottom: 20px !important;
-  max-width: 100% !important;
+  margin-bottom: 22px !important;
   overflow: visible;
- white-space: nowrap !important;
- justify-content: center !important;
 }
 
 h1.animate-in {
@@ -389,8 +387,10 @@ h1.animate-in {
   animation: gentleWhiteGlowFade 2.4s ease-in-out 2.9s forwards;
 }
   
+  
 .links-container {
-max-width: 100%;
+width: 100%;
+max-width: 420px;
 display: flex;
 flex-direction: column;
 gap: 25px;
@@ -422,15 +422,18 @@ clip-path: polygon(
 }
 
 /* hover transition */
-.link-btn:hover, .link-btn:active {
+.link-btn:hover {
 background-color: #0f3309;
   border-color: var(--slime-green);
   color: var(--slime-green);
   text-shadow: 0 0 8px var(--slime-green);
   transform: scale(1.03) rotate(0.5deg);
 }
- 
- .no-save {
+
+.link-btn:active {
+transform: scale(0.97);
+}
+  .no-save {
 -webkit-touch-callout: none !important;
     -webkit-user-select: none !important;
     user-select: none !important;
@@ -595,5 +598,3 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
 </script>
 </body>
 </html>
-
-
