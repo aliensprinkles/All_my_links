@@ -684,6 +684,15 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
     currentDoomIndex = 1;
   }
 }
+
+ let lastTouchEnd = 0;
+ document.addEventListener('touched' function(event) {
+ const now = Date.now();
+ if (now - lastTouchEnd <= 300) {
+  event.preventDefault();
+ }
+ lastTouchEnd = now;
+ }, { passive = false});
  
 </script>
 </body>
