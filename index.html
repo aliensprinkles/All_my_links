@@ -686,6 +686,7 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
 
  let lastTouchEnd = 0;
  document.addEventListener('touched' function(event) {
+ if (event.target.closest('button, .link-btn, label, input, radio-group, radio-label, radio, age-gate')) return !important;
  const now = Date.now();
  if (now - lastTouchEnd <= 300) {
   event.preventDefault();
