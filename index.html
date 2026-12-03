@@ -451,11 +451,20 @@ background-color: #0f3309;
     -webkit-user-drag: none !important;
   }
 
- @media (max-width: 768px) {
-  body::before, body::after, .profile::before, .profile::after {
-   display: none !important;
-   content: none !important;
-  }
+html, body {
+scrollbar-width: none !important;
+ -ms-overflow-style: none !important;
+}
+
+ body {
+  overflow-x: clip !important;
+ }
+ 
+ html::-webkit-scrollbar,
+ body::-webkit-scrollbar, *::-webkit-scrollbar {
+  display: none !important;
+  width: 0;
+  height: 0;
  }
  
 </style>
