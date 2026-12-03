@@ -32,12 +32,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Cardo:ital,wght@0,400;0,700;1,400&family=Creepster&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=VT323&display=swap" rel="stylesheet">
 <style>
-
- @media (max-width: 768px) {
-  .sidebar {
-   display: none !important;
-  }
- }
  
 :root {
 --bg-color: #050F03;
@@ -456,10 +450,16 @@ background-color: #0f3309;
     pointer-events: none !important;
     -webkit-user-drag: none !important;
   }
-    
+
+ @media (max-width: 768px) {
+  body::before, body::after, .profile::before, .profile::after {
+   display: none !important;
+   content: none !important;
+  }
+ }
+ 
 </style>
 </head>
-<body>
 
 <!-- Age Gate Modal Overlay -->
  <body class="no-scroll">
@@ -498,7 +498,6 @@ background-color: #0f3309;
 
 <!-- Main Content -->
 <div class="sidebar">Left sidebar content</div>
-<div>Main center content</div>
 <div class="sidebar">Right sidebar content</div>
 <div class="profile">
 <img class="profile-img no-save" src="logo.png" style="width: 120px; height: 120px; filter: drop-shadow(0 0 30px var(--slime-green));" alt="⋆˖⁺₊☽◯☾₊‧⁺˖⋆">
