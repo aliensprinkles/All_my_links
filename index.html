@@ -440,7 +440,6 @@ background-color: #164a0d;
 border-color: var(--slime-green);
 /* Text flashes bright ghostly white with split green/white spectral shadows */
 color: #ffffff;
-letter-spacing: 3px;
 text-shadow:
 0 0 14px #ffffff,
 -10px 0 8px rgba(57, 255, 20, 0.9),
@@ -452,7 +451,6 @@ transform: scale(1.03) rotate(0.5deg);
 background-color: #0f3309;
 border-color: var(--slime-green);
 color: var(--slime-green);
-letter-spacing: 1.5px;
 text-shadow:
 0 0 16px var(--slime-green),
 -4px 0 6px rgba(255, 255, 255, 0.6),
@@ -464,7 +462,6 @@ transform: scale(1.03) rotate(0.5deg);
 background-color: #0c2608;
 border-color: #1e5c12;
 color: #C9FFC1;
-letter-spacing: 1px;
 text-shadow: none;
 transform: scale(1) rotate(0deg);
 }
@@ -630,10 +627,16 @@ window.location.href = "https://google.com";
 function flashBtn(btn) {
  if (!btn) return;
     btn.classList.remove('link-btn-hit');
-    void btn.offsetWidth;
+    requestAnimationFrame(() => {
 btn.classList.add('link-btn-hit');
+    });
  }
-    
+
+ document.querySelectorAll('.link-btn').forEach(btn => {
+  btn.addEventListener('touchstart', () => {
+   flashBtn(btn);
+  }, { passive: true });
+ });
  
 // Anti-Crawler Security Decryptor (Base64 Decoding)
 function unveilLink(scrambledToken, btn) {
@@ -644,7 +647,7 @@ const verifiedUrl = atob(scrambledToken);
     if (newWindow) {
       newWindow.opener = null;
     }
-  }, 200);
+  }, 320);
 }
   
   let activeDoomSound = null;
