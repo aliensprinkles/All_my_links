@@ -441,13 +441,24 @@ overflow: hidden;
 overflow: hidden;
 }
 
+@media (hover: hover) and (pointer: fine) {
+.link-btn:hover {
+ background-color: #0f3309;
+  border-color: var(--slime-green);
+  color: var(--slime-green);
+  text-shadow: 0 0 8px var(--slime-green);
+  transform: scale(1.03) rotate(0.5deg);
+}
+}
+ 
 /* hover transition */
-.link-btn:hover, .link-btn:active, .link-btn-hit {
+.link-btn.link-btn-hit {
 background-color: #0f3309;
   border-color: var(--slime-green);
   color: var(--slime-green);
   text-shadow: 0 0 8px var(--slime-green);
   transform: scale(1.03) rotate(0.5deg);
+ transition: transform 0.08s ease-out, background-color: 0.08s ease-out !important;
 }
 
   .no-save {
