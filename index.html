@@ -632,9 +632,8 @@ const verifiedUrl = atob(scrambledToken);
   const totalSounds = 15;
   
   function stopActiveSound() {
- if (activeDoomSound) {
+ if (activeDoomSound && !activeDoomSound.paused){
 activeDoomSound.pause();
-   activeDoomSound.currentTime = 0;
  }
   }
   
@@ -655,7 +654,7 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
 }
  
   document.querySelectorAll('.link-btn').forEach(btn => {
-   btn.addEventListener('touchstart', () => { 
+   btn.addEventListener('click', () => { 
     btn.classList.remove('link-btn-hit');
     void btn.offsetWidth;
 btn.classList.add('link-btn-hit');
