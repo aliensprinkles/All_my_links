@@ -432,11 +432,11 @@ clip-path: polygon(
 );
 -webkit-tap-highlight-color: transparent; /* Removes default iOS tap flash box */
 transition:
-transform 0.35s ease-out,
-background-color 0.45s ease-out,
-border-color 0.45s ease-out,
-color 0.45s ease-out,
-text-shadow 0.45s ease-out;
+transform 0.6s ease-out,
+background-color 0.9s ease-out,
+border-color 0.9s ease-out,
+color 0.9s ease-out,
+text-shadow 0.9s ease-out;
 overflow: hidden;
 overflow: hidden;
 }
@@ -458,7 +458,11 @@ background-color: #0f3309;
   color: var(--slime-green);
   text-shadow: 0 0 8px var(--slime-green);
   transform: scale(1.03) rotate(0.5deg);
- transition: transform 0.08s ease-out, background-color: 0.08s ease-out !important;
+ transition: transform 0.06s ease-out,
+  background-color: 0.06s ease-out,
+  border-color: 0.06s ease-out, 
+  color: 0.06s ease-out,
+  text-shadow: 0.06s ease-out !important;
 }
 
   .no-save {
@@ -641,12 +645,15 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
 }
  
   document.querySelectorAll('.link-btn').forEach(btn => {
-   btn.addEventListener('click', () => {
+   btn.addEventListener('pointerdown', () => { 
+    btn.blur();
+    btn.classList.remove('link-btn-hit');
+    void btn.offsetWidth;
 btn.classList.add('link-btn-hit');
   clearTimeout(btn._hitTimer);
 btn._hitTimer = setTimeout (() => {
 btn.classList.remove('link-btn-hit');
-}, 300);
+}, 220);
    });
   });
     
