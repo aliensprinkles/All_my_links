@@ -388,17 +388,7 @@ h1.animate-in {
 .bio.animate-in {
   animation: gentleWhiteGlowFade 2.4s ease-in-out 2.9s forwards;
 }
-  
-/* Smooth recoil when pressed */
-button {
-transition: transform 0.12s ease-out;
-position: relative;
-overflow: hidden;
-}
 
-button:active {
-transform: scale(0.94);
-}
 
 /* Triggered on click via JS */
 @keyframes jaggedClickSurge {
@@ -453,7 +443,8 @@ clip-path: polygon(
 85% 100%, 65% 94%, 45% 98%, 20% 92%, 0% 100%,
 2% 70%, 0% 45%, 3% 20%
 );
-  transition: all 0.3s ease;
+transition: transform 0.12s ease-out;
+overflow: hidden;
 }
 
 /* hover transition */
@@ -632,9 +623,9 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
  
  function triggerButtonEffect(btn) {
 if (!btn) return;
-btn.classList.remove('btn-hit');
+btn.classList.remove('link-btn-hit');
 void btn.offsetWidth; // Resets animation so rapid clicks re-trigger it every time
-btn.classList.add('btn-hit');
+btn.classList.add('link-btn-hit');
 }
 }
  
