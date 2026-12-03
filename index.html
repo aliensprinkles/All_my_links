@@ -388,30 +388,6 @@ h1.animate-in {
 .bio.animate-in {
   animation: gentleWhiteGlowFade 2.4s ease-in-out 2.9s forwards;
 }
-
-
-/* Triggered on click via JS */
-@keyframes jaggedClickSurge {
-0% {
-background-color: #ffffff;
-color: #050f03;
-transform: scale(0.95) skewX(6deg);
-}
-25% {
-background-color: #b8ffad;
-color: #050f03;
-transform: scale(1.05) skewX(-5deg);
-}
-55% {
-background-color: #39ff14;
-color: #050f03;
-transform: scale(0.99) skewX(2deg);
-}
-100% {
-/* Returns smoothly to your button's normal colors */
-transform: scale(1) skewX(0deg);
-}
-}
  
 .links-container {
 width: 100%;
@@ -448,7 +424,7 @@ overflow: hidden;
 }
 
 /* hover transition */
-.link-btn:hover {
+.link-btn:hover, .link-btn:active, .link-btn-hit {
 background-color: #0f3309;
   border-color: var(--slime-green);
   color: var(--slime-green);
@@ -456,9 +432,6 @@ background-color: #0f3309;
   transform: scale(1.03) rotate(0.5deg);
 }
 
-.link-btn:active, .link-btn-hit {
-animation: jaggedClickSurge 0.45s ease-out;
-}
   .no-save {
 -webkit-touch-callout: none !important;
     -webkit-user-select: none !important;
