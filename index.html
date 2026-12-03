@@ -431,29 +431,40 @@ clip-path: polygon(
 2% 70%, 0% 45%, 3% 20%
 );
 overflow: hidden;
+ touch-action: manipulation !important;
 }
- 
+
 @keyframes btnFlashFade {
 0% {
 background-color: #164a0d;
 border-color: var(--slime-green);
-color: var(--slime-green);
-text-shadow: 0 0 12px var(--slime-green);
+/* Text flashes bright ghostly white with split green/white spectral shadows */
+color: #ffffff;
+letter-spacing: 3px;
+text-shadow:
+0 0 14px #ffffff,
+-10px 0 8px rgba(57, 255, 20, 0.9),
+10px 0 8px rgba(255, 255, 255, 0.85);
 transform: scale(1.03) rotate(0.5deg);
 }
 20% {
-/* Holds bright green briefly so every tap feels punchy */
+/* Holds bright radioactive glow and pulls the split shadows inward */
 background-color: #0f3309;
 border-color: var(--slime-green);
 color: var(--slime-green);
-text-shadow: 0 0 10px var(--slime-green);
+letter-spacing: 1.5px;
+text-shadow:
+0 0 16px var(--slime-green),
+-4px 0 6px rgba(255, 255, 255, 0.6),
+4px 0 6px rgba(57, 255, 20, 0.7);
 transform: scale(1.03) rotate(0.5deg);
 }
 100% {
-/* Smoothly cools all the way back to your baseline button state */
+/* Smoothly settles back to your baseline button text */
 background-color: #0c2608;
 border-color: #1e5c12;
 color: #C9FFC1;
+letter-spacing: 1px;
 text-shadow: none;
 transform: scale(1) rotate(0deg);
 }
@@ -471,7 +482,7 @@ transform: scale(1) rotate(0deg);
  
 /* hover transition */
 .link-btn.link-btn-hit {
-animation: btnFlashFade 1.9s ease-out forwards !important;
+animation: btnFlashFade 1.2s ease-in-out forwards !important;
 }
 
   .no-save {
@@ -545,14 +556,14 @@ scrollbar-width: none !important;
 
 <!-- Scrambled links triggered strictly via real click events to evade crawlers -->
 <div class="links-container">
-<div class="link-btn" onclick="unveilLink('aHR0cHM6Ly9vbmx5ZmFucy5jb20vYWxpZW4uc3ByaW5rbGVz')">✩ OnlyFangs ✩</div>
-<div class="link-btn" onclick="unveilLink('aHR0cHM6Ly94LmNvbS9hbGllbl9zcHJpbmtsZXM=')">✩ Twitter ✩</div>
-<div class="link-btn" onclick="unveilLink('aHR0cHM6Ly93d3cucmVkZGl0LmNvbS91L2FsaWVuX3Nwcmlua2xlc3g')">✩ Reddit ✩</div>
-  <div class="link-btn" onclick="unveilLink('aHR0cHM6Ly9jYXNoLmFwcC8kYWxpZW5zcHJpbmtsZXN4')">✩ Tip Me ✩</div>
+<div class="link-btn" onclick="unveilLink('aHR0cHM6Ly9vbmx5ZmFucy5jb20vYWxpZW4uc3ByaW5rbGVz', this)">✩ OnlyFangs ✩</div>
+<div class="link-btn" onclick="unveilLink('aHR0cHM6Ly94LmNvbS9hbGllbl9zcHJpbmtsZXM=', this)">✩ Twitter ✩</div>
+<div class="link-btn" onclick="unveilLink('aHR0cHM6Ly93d3cucmVkZGl0LmNvbS91L2FsaWVuX3Nwcmlua2xlc3g', this)">✩ Reddit ✩</div>
+  <div class="link-btn" onclick="unveilLink('aHR0cHM6Ly9jYXNoLmFwcC8kYWxpZW5zcHJpbmtsZXN4', this)">✩ Tip Me ✩</div>
 </div>
 
   <h2 class="doom-warning">You wouldn't dare click this...</h2>
-  <button class="link-btn" style="max-width: 420px; width: 100%; margin-bottom: 20px;" onclick="playDoomSound()">☠︎︎ Button of DOOM ☠︎︎</button>
+  <button class="link-btn" style="max-width: 420px; width: 100%; margin-bottom: 20px;" onclick="playDoomSound(this)">☠︎︎ Button of DOOM ☠︎︎</button>
   
 <audio id="doom-sound-1" src="https://www.myinstants.com/media/sounds/zeep-glorp-green-alien-cat-meme.mp3"></audio>
 <audio id="doom-sound-2" src="https://www.myinstants.com/media/sounds/that-things-green.mp3"></audio>
@@ -615,8 +626,17 @@ window.location.href = "https://google.com";
 }
 }
 
+
+function flashBtn(btn) {
+ if (!btn) return;
+    btn.classList.remove('link-btn-hit');
+    void btn.offsetWidth;
+btn.classList.add('link-btn-hit');
+ }
+    
+ 
 // Anti-Crawler Security Decryptor (Base64 Decoding)
-function unveilLink(scrambledToken) {
+function unveilLink(scrambledToken, btn) {
   stopActiveSound();
 const verifiedUrl = atob(scrambledToken);
   setTimeout(function() {
@@ -637,8 +657,9 @@ activeDoomSound.pause();
  }
   }
   
-function playDoomSound() {
-stopActiveSound();
+function playDoomSound(btn) {
+flashBtn(btn);
+ stopActiveSound();
 const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
   
   if (selectedSound) {
@@ -652,15 +673,6 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
     currentDoomIndex = 1;
   }
 }
- 
-  document.querySelectorAll('.link-btn').forEach(btn => {
-   btn.addEventListener('click', () => { 
-    btn.classList.remove('link-btn-hit');
-    void btn.offsetWidth;
-btn.classList.add('link-btn-hit');
- });
-  });
-    
  
 </script>
 </body>
