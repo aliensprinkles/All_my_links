@@ -630,6 +630,9 @@ window.location.href = "https://google.com";
 
 function flashBtn(btn) {
  if (!btn) return;
+ const now = Date.now();
+ if (btn._lastFlash && now - btn._lastFlash < 150) return;
+ btn._lastFlash = now;
     btn.classList.remove('link-btn-hit');
     requestAnimationFrame(() => {
 btn.classList.add('link-btn-hit');
