@@ -655,16 +655,9 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
  
   document.querySelectorAll('.link-btn').forEach(btn => {
    btn.addEventListener('touchstart', () => { 
-    btn.blur();
     btn.classList.remove('link-btn-hit');
     void btn.offsetWidth;
 btn.classList.add('link-btn-hit');
-   }, { passive: true });
-
- btn.addEventListener('mousedown', () => { 
-btn.classList.remove('link-btn-hit');
-  void btn.offsetWidth;
-  btn.classList.add('link-btn-hit');
  });
   });
     
