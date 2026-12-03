@@ -430,7 +430,14 @@ clip-path: polygon(
 85% 100%, 65% 94%, 45% 98%, 20% 92%, 0% 100%,
 2% 70%, 0% 45%, 3% 20%
 );
-transition: transform 0.12s ease-out;
+-webkit-tap-highlight-color: transparent; /* Removes default iOS tap flash box */
+transition:
+transform 0.35s ease-out,
+background-color 0.45s ease-out,
+border-color 0.45s ease-out,
+color 0.45s ease-out,
+text-shadow 0.45s ease-out;
+overflow: hidden;
 overflow: hidden;
 }
 
@@ -623,10 +630,11 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
  
  function triggerButtonEffect(btn) {
 if (!btn) return;
-btn.classList.remove('link-btn-hit');
-void btn.offsetWidth; // Resets animation so rapid clicks re-trigger it every time
 btn.classList.add('link-btn-hit');
-}
+  clearTimeout(btn._hitTimer);
+btn._hitTimer = setTimeout (() => {
+btn.classList.remove('link-btn-hit');
+}, 300);
 }
  
 </script>
