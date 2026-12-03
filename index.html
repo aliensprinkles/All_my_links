@@ -389,7 +389,40 @@ h1.animate-in {
   animation: gentleWhiteGlowFade 2.4s ease-in-out 2.9s forwards;
 }
   
-  
+/* Smooth recoil when pressed */
+button {
+transition: transform 0.12s ease-out;
+position: relative;
+overflow: hidden;
+}
+
+button:active {
+transform: scale(0.94);
+}
+
+/* Triggered on click via JS */
+@keyframes jaggedClickSurge {
+0% {
+background-color: #ffffff;
+color: #050f03;
+transform: scale(0.95) skewX(6deg);
+}
+25% {
+background-color: #b8ffad;
+color: #050f03;
+transform: scale(1.05) skewX(-5deg);
+}
+55% {
+background-color: #39ff14;
+color: #050f03;
+transform: scale(0.99) skewX(2deg);
+}
+100% {
+/* Returns smoothly to your button's normal colors */
+transform: scale(1) skewX(0deg);
+}
+}
+ 
 .links-container {
 width: 100%;
 max-width: 420px;
@@ -432,8 +465,8 @@ background-color: #0f3309;
   transform: scale(1.03) rotate(0.5deg);
 }
 
-.link-btn:active {
-transform: scale(0.97);
+.link-btn:active, .link-btn-hit {
+animation: jaggedClickSurge 0.45s ease-out;
 }
   .no-save {
 -webkit-touch-callout: none !important;
@@ -596,7 +629,15 @@ const selectedSound = document.getElementById('doom-sound-' + currentDoomIndex);
   if (currentDoomIndex > totalSounds) {
     currentDoomIndex = 1;
   }
+ 
+ function triggerButtonEffect(btn) {
+if (!btn) return;
+btn.classList.remove('btn-hit');
+void btn.offsetWidth; // Resets animation so rapid clicks re-trigger it every time
+btn.classList.add('btn-hit');
 }
+}
+ 
 </script>
 </body>
 </html>
